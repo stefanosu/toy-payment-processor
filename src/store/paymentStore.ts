@@ -1,4 +1,4 @@
-import { Payment } from '../models/payment';
+import { Payment, PaymentStatus } from '../models/payment';
 
 export interface PaymentStoreConfig {
   /**
@@ -19,6 +19,14 @@ class PaymentStore {
 
   set(payment: Payment): void {
     this.payments.set(payment.id, payment);
+  }
+
+  listAll(status?: PaymentStatus): Payment[] {
+    const all = Array.from(this.payments.values());
+    if (!status) {
+      return all;
+    }
+    return all.filter((p) => p.status === status);
   }
 
   /** Returns true if this charge attempt should be treated as a failure. */
