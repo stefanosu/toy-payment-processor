@@ -12,7 +12,7 @@ app.use(express.json());
 // Tune via SIMULATE_FAILURE_RATE env (0 = always succeed, 1 = always fail). Default 0.2.
 const failureRateEnv = process.env['SIMULATE_FAILURE_RATE'];
 paymentStore.config.simulateFailureRate =
-  failureRateEnv !== undefined ? parseFloat(failureRateEnv) : 0.2;
+  failureRateEnv !== undefined ? parseFloat(failureRateEnv) : 0;
 
 app.get('/', (_req, res) => {
   res.redirect('/api-docs');
